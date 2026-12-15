@@ -38,7 +38,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(a -> a
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs", "/v3/api-docs/**").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/registro", "/api/auth/refresh").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/auth/registro", "/api/auth/refresh", "/api/auth/google", "/api/auth/google/registro").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/google/vincular").hasAnyRole("ADMIN", "CLIENTE")
                 .requestMatchers("/api/usuarios/me", "/api/usuarios/me/**").hasAnyRole("ADMIN", "CLIENTE")
                 .requestMatchers("/api/usuarios", "/api/usuarios/**").hasRole("ADMIN")
                 .anyRequest().denyAll())

@@ -27,7 +27,7 @@ public class AdminBootstrap implements ApplicationRunner {
             .orElseThrow(() -> new IllegalStateException("Ejecuta primero el INSERT de administrador del informe."));
         if (admin.getRol() != Rol.admin) throw new IllegalStateException("La cuenta inicial no tiene rol admin.");
         // No se modifica una cuenta que ya tiene una clave real.
-        if (admin.getClave().startsWith("REEMPLAZAR_POR_HASH_BCRYPT_ADMIN")) {
+        if (admin.getClave() != null && admin.getClave().startsWith("REEMPLAZAR_POR_HASH_BCRYPT_ADMIN")) {
             admin.setClave(usuarios.codificarClave(clave));
             repository.saveAndFlush(admin);
         }

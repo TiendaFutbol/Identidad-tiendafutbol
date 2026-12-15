@@ -67,6 +67,10 @@ public class UsuarioService {
     @Transactional
     public void cambiarClave(Long id, CambiarClaveRequest r) {
         Usuario u = buscar(id);
+        if (u.getClave() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Esta cuenta no tiene una contraseña local");
+        }
         if (!claveValida(r.claveActual()) || !encoder.matches(r.claveActual(), u.getClave())) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "La clave actual no es correcta");
         }

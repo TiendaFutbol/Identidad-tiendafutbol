@@ -31,6 +31,9 @@ public class Usuario {
     @Column(length = 200)
     private String direccion;
     @JsonIgnore
-    @Column(nullable = false, length = 200)
+    @Column(length = 200)
     private String clave;
+    @JsonIgnore
+    @Column(name = "google_sub", unique = true, length = 255)
+    private String googleSub;
 }
